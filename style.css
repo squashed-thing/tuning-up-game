@@ -1,0 +1,277 @@
+/* Colours are kept in one place so they are easy to change */
+:root {
+  --bg: #1e1812;
+  --wood: #5a3d26;
+  --wire: #d9c9a8;
+  --ink: #f3ead7;
+  --muted: #a79a84;
+  --gold: #e0b15c;
+  --ball-red: #d9473a;
+  --grass: #4f9a5c;
+  --grass-dark: #2f6b3e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, serif;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Heads-up display at the top */
+.hud { text-align: center; margin-bottom: 12px; }
+.hud h1 { font-weight: normal; font-size: 1.6rem; margin: 0 0 4px; }
+.hud p { margin: 0; color: var(--muted); }
+
+/* Only the active scene is shown */
+.stage {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.scene {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.scene.active {
+  display: flex;
+  animation: rise .6s ease both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.message {
+  color: var(--gold);
+  min-height: 1.5em;
+  margin: 0 0 18px;
+  max-width: 600px;
+}
+
+/* Shared button style */
+button {
+  font: inherit;
+  color: var(--bg);
+  background: var(--gold);
+  border: 0;
+  border-radius: 999px;
+  padding: .7em 1.5em;
+  cursor: pointer;
+  margin-top: 20px;
+}
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible,
+input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* Scene 1: the neck */
+.neck {
+  width: 100%;
+  background: var(--wood);
+  border-radius: 14px;
+  padding: 12px 18px;
+  box-shadow: inset 0 0 30px #0008;
+}
+.string {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #0003;
+  text-align: left;
+}
+.string:last-child { border-bottom: 0; }
+.label { color: var(--muted); font-size: .9rem; }
+
+.wire {
+  height: 3px;
+  background: var(--wire);
+  border-radius: 2px;
+  margin-bottom: 6px;
+}
+.wire.wobble { animation: wobble 3s ease-in-out infinite; }
+.wire.ring   { animation: ring .6s ease; }
+@keyframes wobble {
+  0%, 100% { transform: rotate(-.4deg); }
+  50%      { transform: rotate(.4deg); }
+}
+@keyframes ring {
+  0%   { transform: translateY(0); }
+  20%  { transform: translateY(-3px); }
+  40%  { transform: translateY(3px); }
+  60%  { transform: translateY(-2px); }
+  80%  { transform: translateY(1px); }
+  100% { transform: translateY(0); }
+}
+
+/* The tuner: gold tick = target, dot = slider position */
+.meter {
+  position: relative;
+  height: 10px;
+  background: #0005;
+  border-radius: 5px;
+  margin-bottom: 6px;
+}
+.tick {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 16px;
+  background: var(--gold);
+  transform: translateX(-50%);
+}
+.pointer {
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translateX(-50%);
+  transition: left .1s linear;
+}
+input[type="range"] { width: 100%; accent-color: var(--gold); }
+
+.clause {
+  margin: 6px 0 0;
+  transition: filter .4s ease, color .4s ease;
+}
+.clause.locked { color: var(--gold); }
+
+/* Scene 2: the full sentence */
+.sentence {
+  font-size: 1.3rem;
+  line-height: 1.6;
+  max-width: 640px;
+}
+
+/* Scene 3: grass */
+.grass {
+  width: 100%;
+  max-width: 420px;
+  height: 180px;
+  border-radius: 14px;
+  background: repeating-linear-gradient(135deg, var(--grass) 0 8px, var(--grass-dark) 8px 16px);
+  animation: sway 2.5s ease-in-out infinite;
+}
+@keyframes sway {
+  0%, 100% { transform: skewX(0); }
+  50%      { transform: skewX(-1.5deg); }
+}
+
+/* Creature: hidden = black silhouette, revealed = full colour */
+.creature {
+  width: 160px;
+  height: 160px;
+  transition: opacity .6s ease, transform .5s ease;
+}
+.creature svg {
+  width: 100%;
+  height: 100%;
+  transition: filter .6s ease;
+}
+.creature.hidden svg { filter: brightness(0); }
+.creature img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: filter .6s ease;
+}
+.creature.hidden img { filter: brightness(0); }
+.creature.bob { animation: bob 2s ease-in-out infinite; }
+.creature.escaped { opacity: 0; transform: scale(1.3); }
+@keyframes bob {
+  50% { transform: translateY(-6px); }
+}
+.name {
+  font-size: 1.4rem;
+  color: var(--gold);
+  margin: 6px 0 0;
+  min-height: 1.6em;
+}
+.pokedex {
+  color: var(--muted);
+  font-size: .9rem;
+  margin: 2px 0 0;
+}
+
+/* Scene 4: throw meter and ball */
+.throw-meter {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 18px;
+  background: #0006;
+  border-radius: 9px;
+  margin-top: 10px;
+}
+.zone {
+  position: absolute;
+  left: 38%;
+  width: 24%;
+  top: 0;
+  bottom: 0;
+  background: rgba(224, 177, 92, .5);
+  border-radius: 9px;
+}
+.marker {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 6px;
+  height: 26px;
+  background: var(--ink);
+  border-radius: 3px;
+  transform: translateX(-50%);
+}
+.ball-area {
+  height: 120px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.ball {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid #17261d;
+  background: linear-gradient(var(--ball-red) 50%, var(--ink) 50%);
+  transition: transform .6s ease, opacity .3s ease;
+}
+.ball.thrown { transform: translateY(-110px); }
+.ball.shaking { animation: shake .6s ease-in-out 3; }
+.ball.missed { opacity: 0; }
+@keyframes shake {
+  0%, 100% { transform: translateY(-110px) rotate(0); }
+  25%      { transform: translateY(-110px) rotate(-15deg); }
+  75%      { transform: translateY(-110px) rotate(15deg); }
+}
+
+/* Make the neck usable on narrow screens: label goes above each string */
+@media (max-width: 520px) {
+  .string { grid-template-columns: 1fr; gap: 6px; }
+  .grass { height: 140px; }
+  .creature { width: 120px; height: 120px; }
+}
+
+/* Calmer version for people who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

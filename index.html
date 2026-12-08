@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tuning Up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hud">
+    <h1>Tuning Up</h1>
+    <p>Balls: <span id="balls">0</span></p>
+  </header>
+
+  <main class="stage">
+
+    <!-- Scene 1: tune the six strings -->
+    <section class="scene" id="scene-tune" aria-label="Tune the strings">
+      <p class="message" id="tune-msg"></p>
+      <div class="neck" id="neck"></div>
+      <button id="reset">Loosen all strings</button>
+    </section>
+
+    <!-- Scene 2: the full sentence appears after the first tuning -->
+    <section class="scene" id="scene-sentence" aria-label="The sentence">
+      <p class="message">Here is the whole sentence you are tuning into.</p>
+      <p class="sentence" id="full-sentence"></p>
+      <button id="to-grass">Step into the tall grass</button>
+    </section>
+
+    <!-- Scene 3: something is rustling in the grass -->
+    <section class="scene" id="scene-grass" aria-label="Tall grass">
+      <p class="message">Something is rustling in the tall grass.</p>
+      <div class="grass" aria-hidden="true"></div>
+      <button id="look">Look closer</button>
+    </section>
+
+    <!-- Scene 4: throw a ball by stopping the marker in the gold zone -->
+    <section class="scene" id="scene-throw" aria-label="Throw a ball">
+      <p class="message" id="throw-msg"></p>
+      <div class="creature hidden bob" id="throw-creature"></div>
+      <p class="name" id="throw-name">???</p>
+      <p class="pokedex" id="throw-pokedex">National Pokedex</p>
+      <div class="throw-meter" aria-hidden="true">
+        <div class="zone"></div>
+        <div class="marker" id="marker"></div>
+      </div>
+      <div class="ball-area">
+        <div class="ball" id="ball"></div>
+      </div>
+      <button id="throw-btn">Throw ball</button>
+    </section>
+
+    <!-- Scene 5: the creature is revealed only after a catch -->
+    <section class="scene" id="scene-caught" aria-label="Caught">
+      <p class="message">You caught it!</p>
+      <div class="creature bob" id="caught-creature"></div>
+      <p class="name" id="caught-name"></p>
+      <p class="pokedex" id="caught-pokedex"></p>
+      <button id="restart">Start over</button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
